@@ -25,8 +25,11 @@
 //           name rather than src are picked by a plan's model3d.layout.
 
 import { layouts120e56 } from './layouts-120-e-56th.js';
+import { merge } from './compose.js';
 
 const F = (id, file) => `assets/properties/${id}/plans/${file}.webp`;
+
+const W51 = F('370-w-51st', 'typical-floor');
 
 // Number-plate rectangles to erase, around label centres (grid units).
 const box = (x, y, hw = 34, hh = 16) => [x - hw, y - hh, x + hw, y + hh];
@@ -682,6 +685,134 @@ export const furnishings = {
       {t: 'wallPanel', x: 468.0, y: 377.3, r: 0, w: 2.2, style: 'chevron'},
     ],
   },
+  // ------------------------------------------------------------------ 370 W 51st St, typical floor (2nd–6th)
+  // Illustrative layout (see floorplans.js), drawn by a script on the model's
+  // L-shaped footprint: public hall along the rear from the stair, five
+  // apartments per floor (A–E; A = Ninth Ave corner). Furnished after the
+  // tenants' photos: oak strip floors, white cast-iron radiators under the
+  // windows, light grey sectional with yellow cushions on a rug, oval walnut
+  // coffee table, white kitchens with stainless fridge and electric range,
+  // small round walnut table with two chairs, tiled baths with tub, vanity and
+  // WC; bed and nightstands in the bedrooms. Grid = image px.
+  [W51]: {
+    wallH: 1.35,
+    base: 'oakDark',
+    grid: [3280, 1040],
+    rooms: [
+      ['tile', 379, 280, 550, 440],
+      ['tile', 663, 408, 805, 565],
+      ['tile', 1715, 408, 1895, 570],
+      ['tile', 1913, 408, 2095, 590],
+      ['tile', 2380, 90, 2531, 250],
+      ['tile', 1913, 604, 2195, 800],
+      ['stone', 663, 280, 2350, 390],
+      ['stair', 965, 390, 1235, 590],
+    ],
+    erase: [
+      [226, 753, 304, 776.5],
+      [424.5, 538, 525.5, 561.5],
+      [117.5, 483, 232, 506.5],
+      [433, 398, 497, 421.5],
+      [574, 413, 636.5, 436.5],
+      [703, 508, 767, 531.5],
+      [1489.5, 478, 1590.5, 501.5],
+      [1773, 508, 1837, 531.5],
+      [1968, 508, 2032, 531.5],
+      [2139, 463, 2201.5, 486.5],
+      [2004.5, 758, 2105.5, 781.5],
+      [2397.5, 758, 2512, 781.5],
+      [2896, 758, 2974, 781.5],
+      [2896, 113, 2974, 136.5],
+      [2587.5, 108, 2702, 131.5],
+      [2423, 168, 2487, 191.5],
+      [2404.5, 398, 2505.5, 421.5],
+      [1753, 323, 1896.5, 346.5],
+      [1066, 548, 1133.5, 572],
+      [2822.5, 546.5, 2987.5, 574],
+      [2833.5, 381.5, 2997, 409],
+      [1387.5, 753.5, 1602.5, 781],
+      [813, 753.5, 1027.5, 781],
+      [314, 591.5, 476, 619],
+      [965, 390, 1235, 590],
+    ],
+    items: [
+      { t: 'radiator', x: 275, y: 788, r: 180, w: 0.8 },
+      { t: 'radiator', x: 570, y: 788, r: 180, w: 0.8 },
+      { t: 'radiator', x: 770, y: 788, r: 180, w: 0.8 },
+      { t: 'radiator', x: 1060, y: 788, r: 180, w: 0.8 },
+      { t: 'radiator', x: 1300, y: 788, r: 180, w: 0.8 },
+      { t: 'radiator', x: 1500, y: 788, r: 180, w: 0.8 },
+      { t: 'radiator', x: 1770, y: 788, r: 180, w: 0.8 },
+      { t: 'radiator', x: 2060, y: 788, r: 180, w: 0.8 },
+      { t: 'radiator', x: 2340, y: 788, r: 180, w: 0.8 },
+      { t: 'radiator', x: 2540, y: 788, r: 180, w: 0.8 },
+      { t: 'radiator', x: 2820, y: 788, r: 180, w: 0.8 },
+      { t: 'radiator', x: 3088, y: 730, r: 90, w: 0.75 },
+      { t: 'radiator', x: 3088, y: 600, r: 90, w: 0.75 },
+      { t: 'radiator', x: 3088, y: 445, r: 90, w: 0.75 },
+      { t: 'radiator', x: 3088, y: 295, r: 90, w: 0.75 },
+      { t: 'radiator', x: 3088, y: 170, r: 90, w: 0.75 },
+      { t: 'radiator', x: 2990, y: 102, r: 0, w: 0.8 },
+      { t: 'radiator', x: 2700, y: 102, r: 0, w: 0.8 },
+      { t: 'radiator', x: 2210, y: 292, r: 0, w: 0.7 },
+      { t: 'radiator', x: 1920, y: 292, r: 0, w: 0.7 },
+      { t: 'radiator', x: 1630, y: 292, r: 0, w: 0.7 },
+      { t: 'radiator', x: 1340, y: 292, r: 0, w: 0.7 },
+      { t: 'radiator', x: 1050, y: 292, r: 0, w: 0.7 },
+      { t: 'radiator', x: 760, y: 292, r: 0, w: 0.7 },
+      { t: 'radiator', x: 180, y: 292, r: 0, w: 0.7 },
+      { t: 'bed', x: 192, y: 405, r: 270, w: 1.4, l: 2, duvet: 'greyLight' },
+      { t: 'nightstand', x: 115, y: 310, r: 270 },
+      { t: 'nightstand', x: 115, y: 500, r: 270 },
+      { t: 'tub', x: 465, y: 317, r: 0, w: 1.5 },
+      { t: 'toilet', x: 465, y: 406, r: 180 },
+      { t: 'vanity', x: 404, y: 405, r: 270, w: 0.55, cab: 'walnutDark' },
+      { t: 'kitchen', x: 481, y: 487, r: 0, w: 2, fridge: 'left', sink: 0.305, range: 0.05, coffee: false },
+      { t: 'sofaL', x: 138, y: 670, r: 270, w: 2.2, l: 1.55, side: -1, fab: 'greyLight', pillow: 'yellow' },
+      { t: 'rug', x: 260, y: 670, r: 90, w: 2.2, d: 1.6, color: 'Grey' },
+      { t: 'coffeeTable', x: 285, y: 670, r: 90, w: 0.95, d: 0.55, round: true },
+      { t: 'cafeTable', x: 560, y: 670, r: 0.36, chairs: 2, a0: 0, top: 'walnut', fab: 'greyLight' },
+      { t: 'plant', x: 610, y: 765, r: 0, size: 'small' },
+      { t: 'tub', x: 735, y: 444, r: 0, w: 1.38 },
+      { t: 'toilet', x: 697, y: 530, r: 270 },
+      { t: 'vanity', x: 765, y: 540, r: 180, w: 0.5, cab: 'walnutDark' },
+      { t: 'kitchen', x: 914, y: 540, r: 90, w: 1.35, fridge: 'right', sink: null, range: -0.375, coffee: false },
+      { t: 'bed', x: 761, y: 687, r: 270, w: 1.35, l: 1.9, duvet: 'sand' },
+      { t: 'sofa', x: 1060, y: 655, r: 0, seats: 2, w: 1.6, d: 0.85, fab: 'greyLight', pillow: 'yellow' },
+      { t: 'coffeeTable', x: 1060, y: 730, r: 0, w: 0.8, d: 0.45, round: true },
+      { t: 'kitchen', x: 1540, y: 441, r: 0, w: 2.6, fridge: 'left', sink: 0.375, range: -0.2, coffee: false },
+      { t: 'tub', x: 1805, y: 445, r: 0, w: 1.6 },
+      { t: 'toilet', x: 1860, y: 542, r: 180 },
+      { t: 'vanity', x: 1770, y: 545, r: 180, w: 0.55, cab: 'walnutDark' },
+      { t: 'bed', x: 1797, y: 692, r: 90, w: 1.35, l: 1.9, duvet: 'greyLight' },
+      { t: 'nightstand', x: 1870, y: 605, r: 90 },
+      { t: 'sofaL', x: 1405, y: 640, r: 0, w: 2.2, l: 1.5, side: -1, fab: 'greyLight', pillow: 'yellow' },
+      { t: 'rug', x: 1405, y: 720, r: 0, w: 2.2, d: 1.4, color: 'Grey' },
+      { t: 'coffeeTable', x: 1445, y: 725, r: 0, w: 0.95, d: 0.55, round: true },
+      { t: 'tub', x: 1990, y: 445, r: 0, w: 1.5 },
+      { t: 'toilet', x: 2060, y: 560, r: 180 },
+      { t: 'vanity', x: 1950, y: 565, r: 180, w: 0.6, cab: 'walnutDark' },
+      { t: 'kitchen', x: 1946, y: 702, r: 270, w: 1.95, fridge: 'left', sink: 0.285, range: 0.05, coffee: false },
+      { t: 'cafeTable', x: 2080, y: 690, r: 0.36, chairs: 2, a0: 1.571, top: 'walnut', fab: 'greyLight' },
+      { t: 'bed', x: 2309, y: 680, r: 270, w: 1.4, l: 1.95, duvet: 'sand' },
+      { t: 'nightstand', x: 2231, y: 775, r: 270 },
+      { t: 'sofaL', x: 2667, y: 665, r: 270, w: 2.2, l: 1.55, side: 1, fab: 'greyLight', pillow: 'yellow' },
+      { t: 'rug', x: 2795, y: 665, r: 90, w: 2.2, d: 1.7, color: 'Grey' },
+      { t: 'coffeeTable', x: 2790, y: 665, r: 90, w: 1, d: 0.55, round: true },
+      { t: 'plant', x: 3055, y: 565, r: 0, size: 'tall' },
+      { t: 'tub', x: 2455, y: 127, r: 0, w: 1.48 },
+      { t: 'toilet', x: 2414, y: 215, r: 270 },
+      { t: 'vanity', x: 2480, y: 225, r: 180, w: 0.55, cab: 'walnutDark' },
+      { t: 'bed', x: 2643, y: 225, r: 270, w: 1.35, l: 1.9, duvet: 'greyLight' },
+      { t: 'nightstand', x: 2570, y: 120, r: 270 },
+      { t: 'kitchen', x: 2525, y: 481, r: 180, w: 2.6, fridge: 'right', sink: -0.225, range: 0.15, coffee: false },
+      { t: 'sofaL', x: 2812, y: 245, r: 270, w: 2.2, l: 1.5, side: -1, fab: 'greyLight', pillow: 'yellow' },
+      { t: 'rug', x: 2930, y: 245, r: 90, w: 2.1, d: 1.6, color: 'Grey' },
+      { t: 'coffeeTable', x: 2925, y: 215, r: 90, w: 0.95, d: 0.55, round: true },
+      { t: 'cafeTable', x: 2940, y: 450, r: 0.34, chairs: 2, a0: 0, top: 'walnut', fab: 'greyLight' },
+      { t: 'stair', x: 1100, y: 490, r: 90, w: 1.9, d: 2.62, flights: 2 },
+    ],
+  },
   // ------------------------------------------------------------------ 7225 N Mona Lisa Rd, ground floor
   // Building-only crop of the brochure's site plan (floorplans.js). Three
   // BAYADA HealthCare suites (130 and 100 in the west wing, 125 in the main
@@ -893,5 +1024,16 @@ export const furnishings = {
     ],
   },
 };
+
+// 370 W 51st St: each residential storey (2–6) is the typical layout tagged
+// with its own apartment numbers. City records (HPD complaints and
+// violations) put apartments 1A–1E on the 2nd storey, so storey n holds
+// (n − 1)A … (n − 1)E.
+const W51_TAGS = { A: [2230, 500], B: [2655, 405], C: [1375, 530], D: [850, 443], E: [605, 370] };
+for (let n = 2; n <= 6; n++) {
+  furnishings[`370-w-51st/floor-${n}`] = merge(furnishings[W51], {
+    tags: Object.entries(W51_TAGS).map(([u, [x, y]]) => [`${n - 1}${u}`, x, y, 0.34]),
+  });
+}
 
 export const furnishingFor = (src) => furnishings[src] ?? null;

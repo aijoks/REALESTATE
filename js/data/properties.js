@@ -574,11 +574,20 @@ export const properties = [
       'the property is also within walking distance of Central Park and Hudson Yards. Built in 1900, ' +
       'the classic pre-war building offers distinct multi-family residential character with convenient ' +
       'access to multiple subway lines (A, C, E, 1, 2, B, D).',
+    // City records for 756 Ninth Avenue a.k.a. 370 W 51st St (BBL 1-01041-0061,
+    // BIN 1025187): NYC PLUTO — 25 residential units (29 incl. 4 commercial),
+    // 6 floors, 12,432 SF gross (10,232 SF residential, 2,200 SF retail), built
+    // 1920; NYC HPD — "new law tenement", 6 legal stories, 25 class-A
+    // apartments, registered (118-25 Associates). Apartment numbers in HPD
+    // complaint/violation records run 1A–5E (1x on the 2nd storey).
     stats: [
       { label: 'Stories', value: '6' },
       { label: 'Built', value: '1920' },
       { label: 'Apartments', value: '25 rentals' },
-      { label: 'Building size', value: '±12,400 SF' },
+      { label: 'Typical floor', value: '5 apartments' },
+      { label: 'Unit mix', value: 'Studios & one-bedrooms' },
+      { label: 'Building type', value: 'Walk-up, no elevator' },
+      { label: 'Building size', value: '12,432 SF' },
     ],
     highlights: [
       'Corner of West 51st Street and Ninth Avenue',
@@ -592,8 +601,21 @@ export const properties = [
       { name: 'Briciola', floor: 'Ground', kind: 'Restaurant · 51st St' },
     ],
     availability: [],
+    // Recent rentals in the building as listed by Corcoran ("370 West 51st
+    // Street Residences — Rented"): closed rentals, not current availability.
+    rentals: [
+      { unit: '5A', beds: 1, baths: 1, price: 2100, status: 'Rented', source: 'https://www.corcoran.com/listing/rented/west-51st-street-manhattan-ny-10019/vow/5230982/regionId/1' },
+      { unit: '5EE', beds: 1, baths: 1, price: 1775, status: 'Rented', source: 'https://www.corcoran.com/listing/rented/west-51st-street-manhattan-ny-10019/vow/6180816/regionId/1' },
+      { unit: '3C', beds: 0, baths: 1, price: 1750, status: 'Rented', source: 'https://www.corcoran.com/listing/rented/west-51st-street-manhattan-ny-10019/vow/5244946/regionId/1' },
+      { unit: '2C', beds: 0, baths: 1, price: 1700, status: 'Rented', source: 'https://www.corcoran.com/listing/rented/west-51st-street-manhattan-ny-10019/vow/5230977/regionId/1' },
+      { unit: '4BB', beds: 1, baths: 1, price: 1695, status: 'Rented', source: 'https://www.corcoran.com/listing/rented/west-51st-street-manhattan-ny-10019/vow/6180819/regionId/1' },
+    ],
+    rentalsSource: { name: 'Corcoran', url: 'https://www.corcoran.com/building/x/58977' },
     photos: [
       { src: 'assets/properties/370-w-51st/corner.jpg', caption: 'Corner of West 51st Street and Ninth Avenue', focus: 'center 45%' },
+      { src: 'assets/properties/370-w-51st/living-room.jpg', caption: 'Apartment living room: double-hung windows onto the fire escape, white cast-iron radiator, oak strip floor' },
+      { src: 'assets/properties/370-w-51st/kitchen.jpg', caption: 'Apartment kitchen: white cabinets, stainless refrigerator, electric range and a small dining table, bathroom beyond' },
+      { src: 'assets/properties/370-w-51st/bathroom.jpg', caption: 'Apartment bathroom: white tile, tub with shower, frosted window and wood vanity' },
     ],
     cover: 'assets/properties/370-w-51st/corner.jpg',
     model: {

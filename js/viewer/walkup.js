@@ -290,5 +290,8 @@ export function buildWalkup(params) {
     }
   };
 
-  return { group: g, width: W, depth: D, height: top + 2, floorRange, hotspotPosition };
+  // Real L-shaped outline for the floor-plan cut-away (js/viewer/floorplan3d.js):
+  // the 51st St range (5.8 m deep) plus the full-depth Ninth Avenue wing.
+  const footprint = [[-W / 2, rearE, W / 2, front], [xStep, -D / 2, W / 2, front]];
+  return { group: g, width: W, depth: D, height: top + 2, floorRange, hotspotPosition, footprint };
 }

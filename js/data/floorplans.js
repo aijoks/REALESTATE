@@ -3,7 +3,9 @@
 // Every plan here is a real, publicly published drawing: traced from the
 // leasing PDF / brochure it came from (cropped, title block removed,
 // re-inked in the site's ink colour on a transparent background). Floors with
-// no published plan are simply absent — nothing here is invented.
+// no published plan are simply absent. The exceptions are the few layouts
+// drawn for the site where none was published (8 W 36th St, 370 W 51st St):
+// each is labelled illustrative in its note and says what it is based on.
 //
 //   floors : storeys the plan applies to (numbers match the 3D model's floors)
 //   label  : short name shown on the tab
@@ -89,6 +91,13 @@ export const floorPlans = {
   // surveyed 10.1 × 27.3 m footprint — the note says so.
   '8-w-36th': [
     { floors: [1], label: 'Ground floor · YOON', kind: 'Full floor', src: P('8-w-36th', 'floor-01-yoon'), model3d: { box: [0.0826, 0.0328, 0.9174, 0.9279] }, note: 'YOON Haeundae Galbi, Korean barbecue (about 70 seats on this floor): host stand and stair to the second-floor dining room, reclaimed-wood bar, butcher-block grill tables between leather banquettes, two private rooms, restrooms and kitchen at the rear; building lobby (No. 8) and elevator on the west side. Illustrative layout drawn from the restaurant’s photos, not a measured plan.', source: { name: 'YOON Haeundae Galbi — gallery (layout illustrative)', url: 'https://www.yoon-nyc.com/gallery' } },
+  ],
+  // No plan of the apartments has been published: this one is an illustrative
+  // layout drawn for the site (the note says so) on the building's real L-shaped
+  // footprint and window bays, with the unit count and lettering from city
+  // records and the unit types from rental listings.
+  '370-w-51st': [
+    { floors: range(2, 6), label: 'Typical 2–6', kind: 'Typical floor', src: P('370-w-51st', 'typical-floor'), model3d: { box: [0.01829, 0.05769, 0.95427, 0.79808], layout: (f) => `370-w-51st/floor-${f}` }, note: 'Five apartments per floor over the shops — 25 in all (NYC HPD registration and PLUTO) — lettered A–E and numbered 1–5 from the 2nd storey (HPD complaint records). One-bedrooms (A, B, E) and studios (C, D) as in Corcoran, StreetEasy and Zumper listings, off a public hall and stair from the 51st Street entrance; walk-up, no elevator; fire escapes on both street fronts. Illustrative layout deduced from listings and city records — not a measured plan; room sizes are approximate.', source: { name: 'Illustrative — NYC HPD building registration & PLUTO (BBL 1-01041-0061); unit types from Corcoran rentals', url: 'https://www.corcoran.com/building/x/58977' } },
   ],
   '415-e-university': [
     { floors: [1, 2, 3], label: 'Jr 1 bed · 440 SF', kind: 'Unit', src: P('415-e-university', 'unit-jr-1-bedroom-440sf'), note: 'Junior one-bedroom, one bath, 440 SF.', source: SRC.link4th },

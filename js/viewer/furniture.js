@@ -87,6 +87,15 @@ const MATS = {
   vinylTeal: { color: '#3f8f93', roughness: 0.45 },
   vinylSlate: { color: '#5d6a78', roughness: 0.5 },
   wallCap: { color: '#27313d', roughness: 0.6 },
+  // Walk-up apartments (370 W 51st St), from the tenants' photos: light grey
+  // sectional with mustard-yellow cushions, white cast-iron radiators, white
+  // enamel tub, walnut bistro table.
+  greyLight: { color: '#c3c5c7', roughness: 0.95 },
+  yellow: { color: '#e0b23a', roughness: 0.9 },
+  linenWhite: { color: '#f2f0ea', roughness: 0.95 },
+  radiator: { color: '#efede8', roughness: 0.55 },
+  enamel: { color: '#f7f7f4', roughness: 0.25 },
+  enamelIn: { color: '#e3e8ea', roughness: 0.2 },
 };
 
 const _m = new THREE.Matrix4(), _l = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _s = new THREE.Vector3(), _p = new THREE.Vector3();
@@ -489,14 +498,32 @@ const kitchen = (k, p) => {
   const w = p.w ?? 3, d = p.d ?? 0.62, fr = p.fridge ? 0.75 : 0;
   const x0 = p.fridge === 'left' ? -w / 2 + fr : -w / 2, x1 = p.fridge === 'right' ? w / 2 - fr : w / 2;
   const cw = x1 - x0, cx = (x0 + x1) / 2;
-  k.box('black', cw - 0.02, 0.1, d - 0.08, cx, 0, -0.04);
-  k.box(p.cab ?? 'white', cw, 0.76, d - 0.04, cx, 0.1, -0.02);
-  k.box('stone', cw + 0.02, 0.04, d + 0.02, cx, 0.86, 0);
+  // `range`: x offset (from the item's centre) of a 60 cm electric range in
+  // the run (white, black glass top); plinth, cabinets and counter stop either
+  // side of it (no shared faces). (`sink` is offset from the counter's centre.)
+  const rx = p.range ?? null, inRange = (x) => rx != null && Math.abs(x - rx) < 0.32;
+  const runs = rx != null ? [[x0, rx - 0.305], [rx + 0.305, x1]].filter(([a, b]) => b - a > 0.02) : [[x0, x1]];
+  for (const [a0, a1] of runs) {
+    k.box('black', a1 - a0 - 0.02, 0.1, d - 0.08, (a0 + a1) / 2, 0, -0.04);
+    k.box(p.cab ?? 'white', a1 - a0, 0.76, d - 0.04, (a0 + a1) / 2, 0.1, -0.02);
+  }
+  if (rx != null) for (const [a0, a1] of runs) k.box('stone', a1 - a0, 0.04, d + 0.02, (a0 + a1) / 2, 0.86, 0);
+  else k.box('stone', cw + 0.02, 0.04, d + 0.02, cx, 0.86, 0);
   const n = Math.max(1, Math.round(cw / 0.6));
   for (let i = 0; i < n; i++) {
     const x = x0 + (cw / n) * (i + 0.5);
-    k.box('chrome', 0.18, 0.015, 0.02, x, 0.78, d / 2 - 0.01);
-    if (i) k.box('black', 0.006, 0.7, 0.006, x0 + (cw / n) * i, 0.12, d / 2 - 0.02);
+    if (!inRange(x)) k.box('chrome', 0.18, 0.015, 0.02, x, 0.78, d / 2 - 0.01);
+    if (i && !inRange(x0 + (cw / n) * i)) k.box('black', 0.006, 0.7, 0.006, x0 + (cw / n) * i, 0.12, d / 2 - 0.02);
+  }
+  if (rx != null) {
+    // body proud of the cabinets, black glass cooktop with four rings, a low
+    // back guard with the knobs, oven door.
+    k.box('enamel', 0.6, 0.9, d + 0.02, rx, 0, 0.01);
+    k.box('screen', 0.56, 0.012, d - 0.1, rx, 0.9, 0.03);
+    for (const [bx, bz] of [[-0.14, -0.1], [0.14, -0.1], [-0.14, 0.15], [0.14, 0.15]]) k.cyl('black', 0.085, 0.085, 0.006, rx + bx, 0.912, bz, 16);
+    k.box('enamel', 0.6, 0.12, 0.05, rx, 0.9, -d / 2 + 0.02);
+    k.box('screen', 0.48, 0.3, 0.012, rx, 0.3, d / 2 + 0.022);
+    k.box('chrome', 0.44, 0.02, 0.025, rx, 0.68, d / 2 + 0.04);
   }
   if (p.sink !== null) {
     const sx = cx + (p.sink ?? 0);
@@ -542,6 +569,53 @@ const vanity = (k, p) => {
     k.rod('chrome', 0.01, [x, 1.03, -0.2], [x, 1.0, -0.08]);
   }
   k.shadow(0, 0, w, 0.5, { a: 0.18 });
+};
+
+// ---------------------------------------------------------------- bedroom / bath (apartments)
+// Bed, head at -z, foot (front) at +z: walnut frame and headboard, mattress,
+// duvet folded back, two pillows. w = width, l = length.
+const bed = (k, p) => {
+  const w = p.w ?? 1.4, l = p.l ?? 2.0, duvet = p.duvet ?? 'greyLight';
+  k.box('walnut', w + 0.06, 0.24, l + 0.04, 0, 0.06, 0.02);
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) k.box('black', 0.05, 0.06, 0.05, sx * (w / 2 - 0.04), 0, 0.02 + sz * (l / 2 - 0.04));
+  k.box('walnut', w + 0.1, 0.95, 0.06, 0, 0.06, -l / 2 - 0.02);
+  k.box('linenWhite', w, 0.2, l - 0.02, 0, 0.3, 0.01);
+  k.box(duvet, w + 0.04, 0.07, l * 0.66, 0, 0.47, l / 2 - l * 0.33 + 0.02);
+  k.box('linenWhite', w + 0.03, 0.035, 0.3, 0, 0.5, l / 2 - l * 0.66 - 0.13);
+  const pw = w > 1.2 ? 0.55 : 0.75;
+  for (const sx of w > 1.2 ? [-w / 4, w / 4] : [0]) k.add('linenWhite', new THREE.BoxGeometry(pw, 0.13, 0.36), sx, 0.57, -l / 2 + 0.26, 0, -0.25);
+  k.shadow(0, 0.02, w + 0.12, l + 0.1, { a: 0.26 });
+};
+// Walnut nightstand with a drawer and a small lamp (front +z).
+const nightstand = (k, p) => {
+  const w = p.w ?? 0.42, d = 0.38;
+  k.box(p.top ?? 'walnut', w, 0.42, d, 0, 0.12, 0);
+  legs4(k, 'black', w, d, 0.12, 0.04, 0.025);
+  k.box('chrome', 0.12, 0.015, 0.015, 0, 0.43, d / 2 + 0.005);
+  if (p.lamp !== false) { k.cyl('white', 0.05, 0.06, 0.18, -w / 4 + 0.05, 0.54, -0.04, 12); k.cyl('light', 0.09, 0.12, 0.15, -w / 4 + 0.05, 0.72, -0.04, 14); }
+  k.shadow(0, 0, w, d, { a: 0.18 });
+};
+// White cast-iron column radiator against a wall (wall at -z, room at +z).
+const radiator = (k, p) => {
+  const w = p.w ?? 0.8, h = p.h ?? 0.62, d = 0.18;
+  const n = Math.max(6, Math.round(w / 0.065));
+  const sw = w / n;
+  for (let i = 0; i < n; i++) k.box('radiator', sw * 0.72, h - 0.1, d, -w / 2 + sw * (i + 0.5), 0.08, 0);
+  k.box('radiator', w, 0.05, d * 0.55, 0, 0.1, 0); // bottom header
+  k.box('radiator', w, 0.05, d * 0.55, 0, h - 0.1, 0); // top header
+  for (const sx of [-1, 1]) k.box('radiator', 0.05, 0.08, 0.06, sx * (w / 2 - 0.06), 0, 0);
+  k.cyl('chrome', 0.022, 0.022, 0.1, w / 2 + 0.04, 0.02, -0.02, 8); // valve
+  k.shadow(0, 0, w + 0.04, d + 0.06, { a: 0.2 });
+};
+// Built-in enamel bathtub along x, against the wall at -z (and an end wall),
+// with a white tiled apron, recessed basin, spout at the -x end.
+const tub = (k, p) => {
+  const w = p.w ?? 1.5, d = p.d ?? 0.72, h = 0.5;
+  k.box('enamel', w, h, d, 0, 0, 0);
+  k.box('enamelIn', w - 0.16, 0.012, d - 0.16, 0.02, h, 0); // basin, on the rim (not coplanar)
+  k.rod('chrome', 0.016, [-w / 2 + 0.08, h + 0.12, -d / 2 + 0.06], [-w / 2 + 0.2, h + 0.1, -d / 2 + 0.06]);
+  k.rod('chrome', 0.012, [-w / 2 + 0.08, h, -d / 2 + 0.06], [-w / 2 + 0.08, h + 0.12, -d / 2 + 0.06]);
+  k.shadow(0, 0, w, d, { a: 0.2 });
 };
 
 // ---------------------------------------------------------------- plants
@@ -956,6 +1030,7 @@ const TYPES = {
   sofa, sofaL, armchair, pouf, coffeeTable, sideTable, rug, confTable, highTable, cafeTable,
   reception, podcast, booth, credenza, shelf, tv, whiteboard, kitchen, island, toilet, vanity,
   plant, planter, elevator, stair, door, glassWall, lockers, printer,
+  bed, nightstand, radiator, tub,
 };
 export const FURNITURE_TYPES = Object.keys(TYPES);
 

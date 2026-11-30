@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Property — First Pioneer Properties</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
-  <link rel="stylesheet" href="css/styles.css?v=20261118b" />
+  <link rel="stylesheet" href="css/styles.css?v=20261130a" />
   <script src="js/transitions.js"></script>
-  <script src="js/nav.js?v=20261118b" defer></script>
+  <script src="js/nav.js?v=20261130a" defer></script>
   <script type="importmap">
     {
       "imports": {
@@ -144,6 +144,23 @@
         </div>
       </section>
 
+      <section class="rentals" id="rentals" aria-labelledby="rentals-title" hidden>
+        <div class="section-head">
+          <div><span class="eyebrow">Apartments</span><h2 class="h2" id="rentals-title">Recent rentals</h2></div>
+          <p class="plans-count" data-rentals-count></p>
+        </div>
+        <div class="card rentals-card">
+          <table class="rentals-table">
+            <thead><tr><th scope="col">Unit</th><th scope="col">Layout</th><th scope="col" class="num">Rent / month</th><th scope="col">Status</th></tr></thead>
+            <tbody data-rentals></tbody>
+          </table>
+          <div class="rentals-foot">
+            <p data-rentals-note></p>
+            <a class="btn btn-outline btn-sm ext" href="https://firstpioneerrealty.net/listings/" target="_blank" rel="noopener">View current listings</a>
+          </div>
+        </div>
+      </section>
+
       <div class="prop-lower">
         <section id="photos" class="photos-panel" aria-labelledby="photos-title">
           <div class="section-head">
@@ -214,6 +231,6 @@
     <figure><img alt="" /></figure>
     <button class="lb-nav lb-next" type="button" aria-label="Next photo">›</button>
   </div>
-  <script type="module" src="js/property.js?v=20261118b"></script>
+  <script type="module" src="js/property.js?v=20261130a"></script>
 </body>
 </html>

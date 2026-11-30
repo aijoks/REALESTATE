@@ -433,6 +433,40 @@ button { cursor: pointer; }
 .inquire .cta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
 .inquire .cta .btn { padding: 0 10px; }
 
+/* ---------- recent rentals ---------- */
+.rentals { padding: 46px 0 0; scroll-margin-top: calc(var(--hdr) + 14px); }
+.rentals .section-head { align-items: end; }
+.rentals-card { padding: 6px 26px 20px; }
+.rentals-table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.rentals-table th, .rentals-table td { padding: 13px 10px; text-align: left; border-bottom: 1px solid var(--line); }
+.rentals-table thead th { padding-top: 16px; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.rentals-table th:first-child, .rentals-table td:first-child { padding-left: 0; }
+.rentals-table th:last-child, .rentals-table td:last-child { padding-right: 0; text-align: right; }
+.rentals-table .num { text-align: right; }
+.rentals-table tbody th { font-family: var(--serif); font-size: 19px; font-weight: 400; color: var(--ink); }
+.rentals-table tbody th a { color: var(--blue); border-bottom: 1px solid transparent; transition: border-color 0.15s; }
+.rentals-table tbody th a:hover { border-bottom-color: currentColor; }
+.rentals-table tbody td { color: var(--text); }
+.rentals-table tbody td.num { color: var(--ink); font-weight: 600; }
+.rent-status { display: inline-block; padding: 3px 9px; border: 1px solid var(--line-strong); border-radius: 999px; font-size: 11.5px; letter-spacing: 0.04em; color: var(--muted); background: #fbfbfa; }
+.rentals-foot { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding-top: 16px; }
+.rentals-foot p { margin: 0; font-size: 13px; color: var(--muted); }
+.rentals-foot p a { color: var(--blue); }
+.rentals-foot .btn { flex: none; }
+@media (max-width: 640px) {
+  .rentals { padding-top: 34px; }
+  .rentals-card { padding: 2px 16px 16px; }
+  .rentals-table { font-size: 13.5px; }
+  .rentals-table th, .rentals-table td { padding: 11px 6px; }
+  .rentals-table thead th { font-size: 10px; letter-spacing: 0.1em; }
+  .rentals-table tbody th { font-size: 17px; }
+  .rentals-foot { flex-direction: column; align-items: flex-start; gap: 12px; }
+}
+@media (max-width: 380px) {
+  .rentals-table th:last-child, .rentals-table td:last-child { display: none; }
+  .rentals-table td.num { padding-right: 0; }
+}
+
 /* ---------- floor plans ---------- */
 .plans { padding: 46px 0 0; scroll-margin-top: calc(var(--hdr) + 14px); }
 .plans .section-head { align-items: end; }

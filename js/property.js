@@ -1,6 +1,6 @@
 import { company, getProperty, properties } from './data/properties.js';
 import { BuildingViewer } from './viewer/viewer.js';
-import { initPlans } from './plans.js?v=20261118b';
+import { initPlans } from './plans.js?v=20261130a';
 
 // Property id from #hash (preferred) or ?id= (older links).
 const id = decodeURIComponent(location.hash.slice(1)) || new URLSearchParams(location.search).get('id') || properties[0].id;
@@ -61,6 +61,24 @@ document.querySelector('[data-stats]').innerHTML =
   row('tag', 'Asset type', p.uses.join(' / '))
   + p.stats.map((s) => row(iconFor(s.label), s.label, s.value)).join('')
   + (p.neighborhood ? row('pin', 'Location', p.neighborhood) : '');
+
+// Recent rentals (apartment buildings with listing history): unit, layout,
+// rent and status, each unit linked to its listing; shown only when present.
+if (p.rentals?.length) {
+  const sec = document.getElementById('rentals');
+  const esc = (v) => String(v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const layout = (r) => `${r.beds ? `${r.beds} bed` : 'Studio'} · ${r.baths} bath`;
+  sec.querySelector('[data-rentals]').innerHTML = p.rentals.map((r) => `<tr>
+    <th scope="row">${r.source ? `<a href="${esc(r.source)}" target="_blank" rel="noopener">${esc(r.unit)}</a>` : esc(r.unit)}</th>
+    <td>${layout(r)}</td>
+    <td class="num">$${r.price.toLocaleString('en-US')}</td>
+    <td><span class="rent-status">${esc(r.status)}</span></td></tr>`).join('');
+  const n = p.rentals.length;
+  sec.querySelector('[data-rentals-count]').textContent = `${n} unit${n > 1 ? 's' : ''}`;
+  const src = p.rentalsSource;
+  sec.querySelector('[data-rentals-note]').innerHTML = `Recently rented apartments${src ? ` as listed by <a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(src.name)}</a>` : ''}. Past rents, shown for reference — not current availability.`;
+  sec.hidden = false;
+}
 
 const galleryEl = document.querySelector('[data-gallery]');
 galleryEl.classList.add(`n${Math.min(p.photos.length, 6)}`);
