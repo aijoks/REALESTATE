@@ -981,7 +981,7 @@ html.fp-enter-back body > :not(.site-header):not(.mobile-bar) { animation: fp-in
 }
 .hero.hero-explore .hero-copy::before { display: block; width: calc(var(--d) * 0.7071); left: 50%; top: calc(50% - 17px); }
 .hero-explore h1 { font-size: 36px; letter-spacing: 0.05em; }
-.hero-explore .rule { display: block; margin: 12px auto 12px; width: 40px; }
+.hero.hero-explore .rule { display: block; margin: 18px auto; width: 40px; }
 .hero.hero-explore .lede { max-width: none; margin: 0; font-size: 15px; line-height: 1.55; font-style: normal; letter-spacing: 0.01em; color: #fff; text-shadow: none; }
 @media (max-width: 600px) {
   .hero.hero-explore { min-height: 300px; }
