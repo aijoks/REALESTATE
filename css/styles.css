@@ -405,6 +405,8 @@ button { cursor: pointer; }
 .chapter-strip button:last-child { margin-right: 40px; }
 .tour-controls { flex: none; display: flex; gap: 4px; }
 .tour-controls .ctl { width: 32px; height: 32px; padding: 0; border: 0; border-radius: 2px; background: #fff; color: var(--ink); font-size: 13px; font-weight: 700; line-height: 32px; }
+.tour-controls .ctl { display: inline-flex; align-items: center; justify-content: center; }
+.tour-controls .ctl svg { width: 16px; height: 16px; display: block; pointer-events: none; }
 .tour-controls .ctl:hover { background: var(--orange); color: #fff; }
 .tooltip { position: absolute; z-index: 6; max-width: 260px; background: #fff; color: var(--ink); padding: 12px 14px; border-radius: 3px; box-shadow: 0 12px 30px rgba(0,0,0,0.35); font-size: 13px; transform: translate(-50%, calc(-100% - 18px)); pointer-events: auto; }
 .tooltip b { display: block; margin-bottom: 4px; font-size: 14px; }

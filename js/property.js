@@ -1,6 +1,6 @@
 import { company, getProperty, properties } from './data/properties.js';
 import { BuildingViewer } from './viewer/viewer.js';
-import { initPlans } from './plans.js?v=20261130a';
+import { initPlans } from './plans.js?v=20261201a';
 
 // Property id from #hash (preferred) or ?id= (older links).
 const id = decodeURIComponent(location.hash.slice(1)) || new URLSearchParams(location.search).get('id') || properties[0].id;
@@ -169,9 +169,12 @@ function buildChapterButtons() {
   });
 }
 
+const ICON_PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>';
+const ICON_PAUSE = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="3.5" width="2.6" height="9" rx=".6" fill="currentColor"/><rect x="9.4" y="3.5" width="2.6" height="9" rx=".6" fill="currentColor"/></svg>';
+
 function syncState() {
   const playing = viewer.tour.playing;
-  playBtn.textContent = playing ? '❚❚' : '▶';
+  playBtn.innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
   playBtn.title = playing ? 'Pause tour' : 'Play tour';
   playBtn.setAttribute('aria-label', playBtn.title);
 }
