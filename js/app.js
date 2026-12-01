@@ -117,10 +117,6 @@ function initPortfolio() {
     return stateOf(p) === state.market;
   };
   const match = (p) => matchUse(p) && matchMarket(p);
-  const marketName = () => {
-    if (state.market === 'all') return '';
-    return state.market.startsWith('city:') ? state.market.slice(5) : STATE_NAMES[state.market] || state.market;
-  };
 
   let map = null;
 
@@ -150,9 +146,6 @@ function initPortfolio() {
     if (!list.length && !sold.length) grid.innerHTML = '<p class="pgrid-empty">No properties match these filters. <button type="button" class="clear-link" data-clear>Clear all</button></p>';
 
     document.querySelector('[data-results-title]').textContent = `${list.length} ${list.length === 1 ? 'Property' : 'Properties'}`;
-    const what = state.use === 'all' ? 'All asset types' : state.use;
-    const where = marketName() ? `in ${marketName()}` : 'in all markets';
-    document.querySelector('[data-results-note]').textContent = `${what} ${where}${sold.length ? ` · ${sold.length} sold` : ''}`;
 
     const q = new URLSearchParams();
     if (state.use !== 'all') q.set('use', state.use);
